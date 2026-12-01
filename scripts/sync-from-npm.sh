@@ -26,7 +26,8 @@ sed -i \
   -e "s|^\(\s*npmDepsHash = \)\"[^\"]*\"|\1\"sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"|" flake.nix
 
 # npmDepsFetcherVersion 2 hashes differ from prefetch-npm-deps; read the real hash from the failed build.
-deps_hash=$(nix build .#default --accept-flake-config --no-link 2>&1 | sed -n 's/^ *got: *//p' | head -n1)
-case "$deps_hash" in sha256-*) ;; *) echo "bad npmDepsHash: $deps_hash" >&2; exit 1 ;; esac
+build_log=$(nix build .#default --accept-flake-config --no-link 2>&1 || true)
+deps_hash=$(printf '%s\n' "$build_log" | sed -n 's/^ *got: *//p' | head -n1 || true)
+case "$deps_hash" in sha256-*) ;; *) printf '%s\n' "$build_log" | tail -n 40 >&2; echo "bad npmDepsHash: ${deps_hash:-<none parsed>}" >&2; exit 1 ;; esac
 sed -i "s|^\(\s*npmDepsHash = \)\"[^\"]*\"|\1\"$deps_hash\"|" flake.nix
 echo "tinacms-cli synced $current -> $latest"
