@@ -26,11 +26,11 @@
       let
         pkgs = import nixpkgs { inherit system; };
 
-        version = "4.0.5";
+        version = "4.0.7";
 
         src = pkgs.fetchurl {
           url = "https://registry.npmjs.org/@tinacms/cli/-/cli-${version}.tgz";
-          hash = "sha512-yDp+GkzO/+VMuAKDNrVgGnsEACwo7lNur6CkaH7O9+RgDU0c79sVvgo+hfjQngoGmrNF7TDjBJshRymUKr4zHA==";
+          hash = "sha512-OdBg2kv5P3hmo7MtcH/0QXmO2PLmiHW6OexsWryf39M79MbJSZKdOK1BmHjDTtD5/aW8fj5mypibgPwkQ0SqcA==";
         };
 
         tinacms-cli = pkgs.buildNpmPackage {
@@ -40,7 +40,7 @@
             cp ${./package-lock.json} package-lock.json
           '';
           npmDepsFetcherVersion = 2;
-          npmDepsHash = "sha256-ug0pZVkEgy2QJezG14Ma9YkeaCBHihhoixM6yTfPzNc=";
+          npmDepsHash = "sha256-d0b1iET/UjACnYhF4SFcvNa/rKUBtpMsGzBZ8hhJWcg=";
           npmFlags = [
             "--ignore-scripts"
             "--legacy-peer-deps"
